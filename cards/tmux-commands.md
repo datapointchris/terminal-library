@@ -76,6 +76,7 @@ session's windows on the second.
 | prefix + T      | promote window → its own session |
 | prefix + w      | find a window in ANY session     |
 | prefix + n      | pane that has needed you longest |
+| prefix + N      | dismiss this window's red dot    |
 | prefix + s      | session tree (tmux choose-tree)  |
 | prefix + L      | last session                     |
 | prefix + d      | detach                           |
