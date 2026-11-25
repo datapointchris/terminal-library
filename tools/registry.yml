@@ -382,8 +382,8 @@ tools:
     usage: "fleet <noun> <verb>"
     why_use: "One question about all the repos at once — forge acts on repos one at a time, fleet reads across them"
     examples:
-      - cmd: "fleet status"
-        desc: "What each repo's planning says"
+      - cmd: "fleet info"
+        desc: "Each repo's open issues, each initiative's next one, and the work in flight"
     see_also: [gh, gh-dash, forge, git-delta]
     tags: [git, github, pr, review, portfolio, fleet]
 

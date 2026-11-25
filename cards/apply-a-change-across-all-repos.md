@@ -63,4 +63,4 @@ forge repos exec -- <cmd>  (or forge repos apply <die>)  →  syncer check     #
 ```
 
 Related: `synthesize-a-batch-of-sources` (another "drive many things at once"
-tool). For where each project *stands* rather than acting on them: `fleet status`.
+tool). For where each project *stands* rather than acting on them: `fleet info`.
