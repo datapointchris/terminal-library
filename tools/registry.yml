@@ -1616,6 +1616,23 @@ tools:
     tags: [travel, trips, cities, attractions, research, api, json, go]
     docs_url: "https://github.com/datapointchris/nomad"
 
+  ypl:
+    category: custom-tools
+    description: "YouTube playlists of long DJ mixes, and every read of YouTube, through the ypl server"
+    installed_via: github-release
+    usage: "ypl <command> [args]"
+    why_use: "The server reads YouTube one request at a time for every caller, so a transcript or a yt-dlp run from the terminal never trips YouTube's limits. A yt-dlp typed where ypl is installed runs as ypl ytdlp"
+    examples:
+      - cmd: "ypl transcript 'https://youtu.be/VIDEO' | claude -p 'turn this into a step-by-step workflow'"
+        desc: "Summarize a tutorial's captions into a workflow in a specified style"
+      - cmd: "ypl transcript 'https://youtu.be/VIDEO' de > notes.txt"
+        desc: "Save a video's German captions as one line of text"
+      - cmd: "ypl ytdlp -- --list-subs --skip-download 'https://youtu.be/VIDEO'"
+        desc: "Run a yt-dlp command line on the server, at its pace"
+    see_also: [yt-dlp, jq]
+    tags: [youtube, playlists, transcript, captions, yt-dlp, mpv, api, json, go]
+    docs_url: "https://github.com/datapointchris/ypl"
+
   syncer:
     category: custom-tools
     description: "Check if local git repos are fully synced before switching machines"
@@ -2179,22 +2196,8 @@ tools:
         desc: "List available subtitle/caption languages for a video"
       - cmd: "yt-dlp --skip-download --write-auto-subs --sub-langs en --sub-format json3 -o '%(id)s.%(ext)s' <url>"
         desc: "Download English auto-captions as structured json3"
-    see_also: [yt-transcript, psyche, jq, ffmpeg]
+    see_also: [ypl, psyche, jq, ffmpeg]
     tags: [youtube, video, audio, transcript, captions, subtitles, download, media]
-
-  yt-transcript:
-    category: media
-    description: "Print a YouTube video's transcript as plain text to stdout"
-    installed_via: dotfiles
-    usage: "yt-transcript <youtube-url> [lang]"
-    why_use: "Unix-friendly transcript extraction — wraps yt-dlp + jq to emit clean plain text you can pipe into claude, a file, or any other tool. Prefers human captions, falls back to auto-generated"
-    examples:
-      - cmd: "yt-transcript 'https://youtu.be/VIDEO' | claude -p 'turn this into a step-by-step workflow'"
-        desc: "Summarize a tutorial into a workflow in a specified style"
-      - cmd: "yt-transcript 'https://youtu.be/VIDEO' > notes.txt"
-        desc: "Save the raw transcript to a file"
-    see_also: [yt-dlp, psyche, jq]
-    tags: [youtube, video, transcript, captions, subtitles, summarize, media, pipe]
 
 # =================================================================
 # Metadata
