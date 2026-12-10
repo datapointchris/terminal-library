@@ -18,7 +18,7 @@ git switch -c split-config-loader
                       # ticket key: a branch may cover one item, several, or none.
 
 # 2. COMMIT as you go — these are the review units inside the PR
-git commit            # conventional, imperative, ≤50-char subject, body = WHY
+git commit            # conventional, imperative, ~80-char subject, body = WHY
                       # No stacking layer needed: atomic commits already give
                       # the reviewer (you) something to read one piece at a time.
 

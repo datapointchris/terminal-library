@@ -27,7 +27,7 @@ prs tui               # one board over every open PR in the registry's repos,
 #   q                 quit Diffview
 
 # 3. MERGE — a separate act, because merging is what deploys
-gh pr merge --squash --delete-branch
+gh pr merge --merge --delete-branch
 ```
 
 ## When it earns a conversation

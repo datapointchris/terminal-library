@@ -36,7 +36,7 @@ git add -p            # OR raw patch mode
 
 # 6. COMMIT conventional
 git commit            # feat|fix|docs|chore|refactor|test|perf|ci
-                      #   imperative, ≤50-char subject, body for the WHY.
+                      #   imperative, ~80-char subject, body for the WHY.
                       # These commits are the review units inside the PR.
 
 # 7. PUSH THE BRANCH and OPEN THE PR
@@ -49,7 +49,7 @@ gh pr create --fill --web=false   # or --body-file for a real overview
 /review-pr            # fresh Claude. Posts numbered findings as one comment.
 
 # 9. MERGE is a SEPARATE act, taken deliberately
-gh pr merge --squash --delete-branch
+gh pr merge --merge --delete-branch
 ```
 
 ## The whole thing in two lines (the common case)
