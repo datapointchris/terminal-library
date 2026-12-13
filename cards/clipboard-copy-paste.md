@@ -91,9 +91,9 @@ Claude's output is terminal text: `prefix [` → select → `y` (→ clipboard).
 nvim, move to its pane (`Ctrl+h`) → `<leader>p`. For the browser → `cmd+v`.
 
 **6 — Claude Code → run a multi-line command in another tmux pane.**
-This is the one that always broke: pasting the block used to run line-by-line
-and the indentation mangled the shell. Fix — get it to the clipboard, then paste
-with `gp` (a register paste, not keystrokes):
+Pasting the block as keystrokes runs it line by line, and the indentation
+mangles the shell. Get it to the clipboard instead, then paste with `gp` (a
+register paste, not keystrokes):
 
 1. Copy the command from Claude: `prefix [`, select just the command lines
    (avoid any box border), `y`.

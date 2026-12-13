@@ -57,8 +57,8 @@ are on `tmux-tree-editor`.
 
 Hold Alt and tap to move several at once. Direction is where the key sits, not
 what it stands for: `n` is left of `p`, so Alt+n goes left. This is the reverse
-of tmux's stock `prefix n` / `prefix p`, and both of those keys now do other
-things: the pane that needs you and the PR board.
+of tmux's stock `prefix n` / `prefix p`. Here those two keys open the pane that
+needs you and the PR board.
 
 ## Sessions
 
@@ -89,12 +89,11 @@ sessions on the two keys below them.
 
 Reordering is ranked by how often each level gets moved. Panes move most, so
 they take the root chord `Alt + { / }`. Windows take the prefix braces that
-stock tmux gave swap-pane. Sessions move least and take `prefix < / >`, which
-window swap vacated.
+stock tmux gave swap-pane. Sessions move least and take `prefix < / >`.
 
-Every reorder key now lives in the prefix table, which is why none is marked
-Linux any more. AeroSpace can only claim a root chord, so moving them there
-retired all four collisions at once — `alt-h`, `alt-l`, `alt-a` and `alt-e`.
+Every window and session reorder key is in the prefix table, so none is marked
+Linux. AeroSpace can only claim a root chord. Its `alt-h`, `alt-l`, `alt-a` and
+`alt-e` never collide with a prefix key.
 
 Front and end get their own keys because reordering is not free: there is no
 swap-session in tmux and session ids never change, so a move rebuilds sessions
