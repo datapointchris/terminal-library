@@ -14,11 +14,13 @@ Local tmux (prefix C-Space)
 └── pane 2 → local shell / filesystem   # plain local pane
 ```
 
-## Prefix collision — the one gotcha
+## The local tmux wins a single prefix press, and the remote needs it twice
 
 Both tmux servers grab the prefix (this config: `C-Space`). **Outer (local) wins a
 single press. Inner (remote) needs the prefix twice** — the second is passed through
-by `bind C-Space send-prefix` (already set in tmux.conf).
+by `bind C-Space send-prefix` (already set in tmux.conf). The local tmux also takes
+every prefix-free key, such as `M-n` and `M-p`. No double press forwards those. F12
+below forwards both kinds.
 
 | Command…            | Keys                  | Example (split)      |
 | ------------------- | --------------------- | -------------------- |
@@ -43,21 +45,28 @@ It's a conditional in the theme-generated `pane-border-format` (see
   says `SSH`. `pane-border-status top` (set in tmux.conf) keeps the border visible even
   for a single pane.
 
-## Cleaner alternative — different remote prefix (no double-tap)
+## F12 sends every key to the remote tmux, and F12 again takes them back
 
 ```tmux
-# In the REMOTE's ~/.tmux.conf: local=C-Space, remote=C-a, single press each
-set -g prefix C-a
-bind C-a send-prefix
+# Already set in tmux.conf
+bind -T root F12 set prefix None \; set key-table off \; set status off
+bind -T off F12 set -u prefix \; set -u key-table \; set -u status
 ```
+
+- The local session switches to the empty `off` key table with no prefix. Every key
+  then reaches the pane, prefix-free ones such as `M-n` included, with a single press.
+- The local status lines hide while it is on. The only status bar showing then belongs
+  to the tmux taking your keys.
+- It is set per session, so the other local sessions keep their bindings.
+- The remote reads the same tmux.conf. Its F12 never fires, because the local `off`
+  table catches the second press.
 
 ## Reconnect / expected behavior
 
 ```bash
-ssh chris@10.0.20.18 -t 'tmux attach || tmux new'   # attach if exists, else create
+ssh <host> -t 'tmux new -A -s main'   # attach to main if it exists, else create it
 ```
 
-- Two status bars stack (outer above inner) — the red remote bar vs themed local bar
-  disambiguates at a glance.
+- Two status bars stack (outer above inner) until F12 hides the outer ones.
 - Copy/scroll mode is per-tmux: `C-Space [` scrolls local, `C-Space C-Space [` remote.
 - 256-color/RGB already forced by `default-terminal` + `terminal-features` in the conf.

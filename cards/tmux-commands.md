@@ -123,7 +123,8 @@ per step on `h`/`l`. Windows and panes are carried across intact.
 
 ## General
 
-| prefix + R | reload config         |
-| prefix + : | command prompt        |
-| prefix + I | install plugins (TPM) |
-| prefix + U | update plugins (TPM)  |
+| prefix + R | reload config                             |
+| prefix + : | command prompt                            |
+| prefix + I | install plugins (TPM)                     |
+| prefix + U | update plugins (TPM)                      |
+| F12        | all keys to a nested tmux, F12 again back |
