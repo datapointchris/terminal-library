@@ -958,8 +958,8 @@ tools:
     examples:
       - cmd: "psql -h localhost -U postgres -d mydb"
         desc: "Connect to local database"
-      - cmd: "psql postgres://user:pass@host:5432/dbname"
-        desc: "Connect using connection string"
+      - cmd: "psql postgresql://user@host:5432/dbname"
+        desc: "Connect using a connection string, password from ~/.pgpass or PGPASSWORD"
       - cmd: "psql -c 'SELECT version();' -d mydb"
         desc: "Run single query"
       - cmd: "psql -f schema.sql -d mydb"
