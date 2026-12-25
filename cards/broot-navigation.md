@@ -145,7 +145,7 @@ br --git-status
 br ~/dotfiles      # type: t/machines,yml   then ctrl-e
 
 # Where does a string appear, and do the hits cluster
-br ~/dev           # type: c/broot
+br ~/docs          # type: c/broot
 
 # Open a shell wherever the selection is
 br                 # select a directory, then ctrl-t
