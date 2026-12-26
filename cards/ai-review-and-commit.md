@@ -45,8 +45,9 @@ gh pr create --fill --web=false   # or --body-file for a real overview
                       # Body says what the work was for, what you decided and
                       # rejected, and WHAT TO LOOK AT. Not a diff restatement.
 
-# 8. THE STANDARDS PASS — in a session that did not write the code
-/review-pr            # fresh Claude. Posts numbered findings as one comment.
+# 8. THE STANDARDS PASS
+/review-pr            # queues a review round: each reviewer posts its own
+                      #   review, then a synthesis. The author may run it.
 
 # 9. MERGE is a SEPARATE act, taken deliberately
 gh pr merge --merge --delete-branch

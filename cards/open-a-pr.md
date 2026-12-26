@@ -34,8 +34,9 @@ gh pr checks --watch  # blocks until CI settles
 gh pr view            # description, commits, checks, comments (current branch)
 gh pr view --web=false --comments
 
-# 5. THE STANDARDS PASS — from a session that did not write the code
-/review-pr            # numbered findings, posted as one comment
+# 5. THE STANDARDS PASS
+/review-pr            # queues a review round: each reviewer posts its own
+                      #   review, then a synthesis. The author may run it.
 
 # 6. FIX and the PR updates itself
 git commit && git push               # pushing to the branch updates the PR

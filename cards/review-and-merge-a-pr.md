@@ -40,9 +40,9 @@ gh pr merge --merge --delete-branch
                       # "explain what I'm looking at" reads your cursor off the
                       #   diff window's nvim socket — open it with d first.
 
-/review-pr            # the standards pass. Run it in a session that did NOT
-                      #   write the code: a reviewer holding the author's
-                      #   context reproduces the author's blind spots.
+/review-pr            # the standards pass. Queues a review round: each
+                      #   reviewer posts its own review, then a synthesis.
+                      #   The author may run it.
 ```
 
 ## Just the list, or the richer TUI
