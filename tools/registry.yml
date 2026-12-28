@@ -1232,7 +1232,7 @@ tools:
     category: custom-tools
     description: "Give a session its own index, and land it on main without a PR"
     installed_via: dotfiles
-    usage: "worktree [new <slug> | land | drop | list | show | choose]"
+    usage: "worktree <command> [args]"
     why_use: "A checkout's index is shared by every session standing in it, so concurrent work collides. `new` isolates in seconds and `land` fast-forwards main, or merges where main moved, and cleans up — every commit keeps its sha"
     examples:
       - cmd: "worktree new session-token-refresh"
@@ -1241,6 +1241,8 @@ tools:
         desc: "Fast-forward or merge onto main, push, remove the worktree"
       - cmd: "worktree choose"
         desc: "Pick one with fzf across every repo"
+      - cmd: "worktree --help"
+        desc: "List every command, with what each one does"
     see_also: [git, prs, lazygit]
     tags: [dotfiles, git, worktree, isolation]
 
