@@ -8,7 +8,7 @@ tags: [gh, github, pr, pull-request, review, merge, prs, claude, nvim, ci, recip
 # GOAL: take a PR from "haven't looked" to merged without leaving the terminal.
 #
 # GITHUB. For work / Bitbucket Data Center this is `bbkt`:
-#   cards show review-and-merge-a-pr-with-bbkt
+#   `review-and-merge-a-pr-with-bbkt`
 
 # 1. PICK ONE — from anywhere on the machine, any directory
 prs tui               # one board over every open PR in the registry's repos,

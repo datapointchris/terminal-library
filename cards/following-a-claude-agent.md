@@ -15,11 +15,11 @@ The pane's path lies. `claude` never `cd`s — its Bash calls run in subshells �
 that path is a clean repo with nothing to see.
 
 ```bash
-git -C ~/dotfiles worktree list
-git -C ~/.dotfiles-wt/<branch> status --short
+git -C ~/<repo> worktree list
+git -C ~/.worktrees/<repo>/<slug> status --short
 ```
 
-That is the answer nearly every time. See `cards show git-worktrees`.
+That is the answer nearly every time. See `git-worktrees`.
 
 **Several agents running at once?** Claude Code keeps a live registry:
 
@@ -28,8 +28,8 @@ jq -r '"\(.name)\t\(.status)\t\(.tmux)\t\(.cwd)"' ~/.claude/sessions/*.json
 ```
 
 ```text
-dotfiles-d3   busy   code:@11.%1    /home/chris/dotfiles
-refcheck-b2   idle   code:@12.%20   /home/chris/tools/refcheck
+project-d3    busy   code:@11.%1    /home/you/project
+linter-b2     idle   code:@12.%20   /home/you/tools/linter
 ```
 
 Two things it will get wrong if read naively. `.cwd` is where the session **started**, so it names
@@ -46,12 +46,12 @@ prefix v      # main-vertical: one tall pane left, the rest stacked right
 prefix z      # zoom one pane full-screen and back
 ```
 
-More in `cards show tmux-commands`.
+More in `tmux-commands`.
 
 ## 3. Live diff — the code
 
 ```bash
-WT=~/.dotfiles-wt/<branch>
+WT=~/.worktrees/<repo>/<slug>
 BASE=$(git -C "$WT" merge-base origin/main HEAD)
 GITDIR=$(git -C "$WT" rev-parse --git-dir)
 
@@ -70,7 +70,7 @@ Four things that are wrong if you leave them out:
 - **`--width=$COLUMNS`** — a piped stdout hides the terminal size from delta and it silently falls
   back to 80 columns.
 - **`origin/main`, not `main`** — a local `main` is pinned at your last checkout of it. See
-  `cards show git-diff-viewing`.
+  `git-diff-viewing`.
 - **Never let the command write into the watched directory.** Output to a file under `$WT` retriggers
   the watch, which retriggers the write; measured at 232 runs from a single edit. Print to the
   terminal.

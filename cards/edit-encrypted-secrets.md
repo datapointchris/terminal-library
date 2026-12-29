@@ -5,8 +5,8 @@ tags: [sops, age, secrets, encryption, yaml, homelab, recipe]
 # edit encrypted secrets (sops + age: decrypt-in-editor, re-encrypt on save)
 
 ```bash
-# GOAL: read or change a secret in a sops-encrypted file (e.g. homelab's
-# host-deploys/group_data/secrets.yaml) and commit the ENCRYPTED result. Backend here
+# GOAL: read or change a secret in a sops-encrypted file (e.g. a deploy
+# inventory's group_data/secrets.yaml) and commit the ENCRYPTED result. Backend here
 # is age — your private key lives at ~/.config/sops/age/keys.txt (the default
 # SOPS_AGE_KEY_FILE), and the matching public recipient is declared per-path in
 # the repo's .sops.yaml. sops encrypts VALUES, not keys, so structure stays
@@ -43,8 +43,8 @@ sops updatekeys secrets.yaml # re-encrypts the data key for the NEW recipient
 
 ```bash
 # - Encryption of a NEW file is driven ENTIRELY by .sops.yaml creation_rules
-#   path_regex. homelab's rule only matches `pyinfra/group_data/secrets\.yaml$`
-#   — a file elsewhere won't auto-encrypt. Check the regex before creating.
+#   path_regex. A rule of `deploy/group_data/secrets\.yaml$` matches only that
+#   path — a file elsewhere won't auto-encrypt. Check the regex before creating.
 # - Commit the ENCRYPTED file. The age PRIVATE key (~/.config/sops/age/keys.txt)
 #   never goes in git — that's the whole point.
 # - "no matching creation rules" on encrypt → the path doesn't match any regex.

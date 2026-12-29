@@ -2105,7 +2105,6 @@ tools:
     see_also: [safekeep, tar, fd]
     tags: [backup, compression, progress, one-off]
     notes: "Excludes .venv, node_modules, caches but keeps .git. Uses multi-threaded zstd compression by default."
-    docs_url: "docs/apps/backup.md"
 
   safekeep:
     category: custom-tools
@@ -2131,7 +2130,7 @@ tools:
     see_also: [packup, fzf]
     tags: [backup, restore, rsync, config-driven, snapshots, rollback, network]
     notes: "Copies with rsync; restore's interactive pickers need fzf. Configs are TOML files in $XDG_CONFIG_HOME/safekeep, one per config name. Each snapshot carries a manifest recording groups, tags, and file modes, so it restores without the config that made it. Snapshots are never pruned, and unchanged files hard-link into the previous one. Bare `safekeep` prints usage — nothing writes without an explicit verb."
-    docs_url: "docs/apps/safekeep.md"
+    docs_url: "https://github.com/datapointchris/safekeep"
 
   refcheck:
     category: custom-tools
@@ -2161,7 +2160,7 @@ tools:
     see_also: [grep, fd]
     tags: [validation, testing, refactoring, ci]
     notes: "Resolves any variable a script sets to its own directory or the repo root. Learns from git history to suggest correct paths. Bare `refcheck` prints usage. Per-repo config in .refcheck.toml, per-user at $XDG_CONFIG_HOME/refcheck/config.toml; a key it does not read exits 2."
-    docs_url: "docs/apps/refcheck.md"
+    docs_url: "https://github.com/datapointchris/refcheck"
 
   brew-maintenance:
     category: custom-tools
